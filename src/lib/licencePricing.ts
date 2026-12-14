@@ -119,3 +119,10 @@ export async function usdRates(): Promise<Record<string, number>> {
  * so invoices already issued are still delivered when paid.
  */
 export const licenceSalesOpen = () => process.env.LICENCE_SALES_OPEN === 'true';
+
+/**
+ * Pages show the licence purchase flow when sales are open, and on Vercel Preview deployments so CJ and Quincy can
+ * review it before go-live. Orders stay refused on Preview (the API routes check licenceSalesOpen only).
+ */
+export const licencePreview = () => !licenceSalesOpen() && process.env.VERCEL_ENV === 'preview';
+export const licenceSalesShown = () => licenceSalesOpen() || licencePreview();
