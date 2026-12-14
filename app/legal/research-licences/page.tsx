@@ -121,7 +121,7 @@ export default function ResearchLicencesPage() {
 
           <section aria-labelledby="l9">
             <h2 id="l9" className={h2}>9. Licence statements</h2>
-            <p className={`${p} mb-6`}>Every FalconBridge report carries the statement for the licence issued with it. Details shown in [brackets] are completed for each licensee. A short notice also appears on the report’s cover or footer.</p>
+            <p className={`${p} mb-6`}>The report is the same whichever licence you hold. Each report carries one licence page that points to these terms. What you may do with it is set by the licence issued to you: a free download carries Type 1, and a paid licence is emailed to you at purchase as the statement below, naming the report, the licensee and the term. Details shown in [brackets] are completed for each licensee.</p>
             <div className="space-y-6">
               {statements.map((st) => (
                 <article key={st.title} className="tile p-6 md:p-8 space-y-4">
