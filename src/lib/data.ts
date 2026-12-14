@@ -110,14 +110,16 @@ const safe = async <T,>(fn: () => Promise<T>, fallback: T): Promise<T> => {
 };
 
 /**
- * Every public read below is kept for a few minutes instead of being asked of the database on every page view.
+ * Every public read below is kept for 6 hours instead of being asked of the database on every page view.
+ * (It was 5 minutes until 14 Dec 2026: each refresh re-downloads every published scan, report and piece in full,
+ * about 1.8 MB, and at that rate it used the whole 5 GB monthly Supabase egress allowance on its own.)
  * Saving anything in the admin, and each weekly job, clears the lot at once (revalidateTag(SITE_DATA_TAG)),
  * so an edit shows straight away; a change made directly in the database shows within SITE_DATA_TTL seconds.
  * Admin reads (unpublished, inactive) never go through here. A failed read is not kept: it throws out of the
  * cache and `safe` returns the fallback for that one request.
  */
 export const SITE_DATA_TAG = 'site-data';
-export const SITE_DATA_TTL = 300;
+export const SITE_DATA_TTL = 21600;
 type Key = string | number | boolean | null | undefined;
 function cachedRead<A extends Key[], T>(name: string, fn: (...args: A) => Promise<T>, fallback: T): (...args: A) => Promise<T> {
   const cached = unstable_cache(fn, ['site-data-v1', name], { revalidate: SITE_DATA_TTL, tags: [SITE_DATA_TAG] });
