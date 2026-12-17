@@ -125,7 +125,9 @@ export default async function StudyPage({ params }: { params: { slug: string } }
   const isOpen = (f: (typeof files)[number]) => Boolean(f.storage_path) && f.access === 'open';
   const hasOpen = files.some(isOpen);
   const hasRequest = hasRequestForm(all);
-  const [scan, pieces, published] = await Promise.all([getScanForStudy(s.id), getPiecesForStudy(s.id), getPublishedReports()]);
+  const [direct, pieces, published] = await Promise.all([getScanForStudy(s.id), getPiecesForStudy(s.id), getPublishedReports()]);
+  // A study whose signal was never linked by report_id falls back to the Weekly Signal for its territory and week; failing that, the page links to the Weekly Signal index.
+  const scan = direct ?? (s.week_label ? await getScanForWeek(s.week_label, s.territory) : null);
   const siblings = otherStudies(published, s);
   const place = territoryName[s.territory] ?? s.territory;
   const raas = services.find((x) => x.key === 'raas');
@@ -173,7 +175,9 @@ export default async function StudyPage({ params }: { params: { slug: string } }
                 <p className="text-sm">{acronymize(f.body)}</p>
               </div>
             ))}
-            {scan && <NextLink href={`/research/weekly-scan/${scan.slug}`} label="The Weekly Signal behind this study" sub={[territoryName[scan.territory] ?? scan.territory, weekText(scan.week_label) ?? `week of ${scan.week_of}`].join(' · ')} />}
+            {scan
+              ? <NextLink href={`/research/weekly-scan/${scan.slug}`} label="The Weekly Signal behind this study" sub={[territoryName[scan.territory] ?? scan.territory, weekText(scan.week_label) ?? `week of ${scan.week_of}`].join(' · ')} />
+              : <NextLink href="/research/weekly-scan" label="The Weekly Signals" sub="Every territory, every week" />}
             {pieces.map((piece) => <NextLink key={piece.slug} href={`/research/professional-curiosity/${piece.slug}`} label="The Professional Curiosity piece on this study" sub={piece.title} />)}
           </div>
         </div>
