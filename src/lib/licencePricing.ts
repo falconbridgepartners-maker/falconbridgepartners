@@ -47,13 +47,16 @@ export const HIGH_INCOME = new Set([
   'RO', 'RU', 'SM', 'SA', 'SC', 'SG', 'SX', 'SK', 'SI', 'ES', 'KN', 'MF', 'SE', 'CH', 'TW', 'TT', 'TC', 'AE', 'GB', 'US', 'UY', 'VI',
 ]);
 
-/** Every country a buyer can be registered in (ISO 3166-1 alpha-2). */
+/**
+ * Every country a buyer can be registered in (ISO 3166-1 alpha-2). Cuba, Iran, North Korea and Syria are left out:
+ * they are under comprehensive sanctions, Stripe cannot take payment from them and we do not invoice them.
+ */
 const CODES = (
   'AF AL DZ AS AD AO AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI CV KH CM CA KY CF TD CL CN CO KM CD CG ' +
-  'CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FO FJ FI FR PF GA GM GE DE GH GI GR GL GD GU GT GG GN GW GY HT HN HK HU IS ' +
-  'IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME ' +
+  'CR CI HR CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FO FJ FI FR PF GA GM GE DE GH GI GR GL GD GU GT GG GN GW GY HT HN HK HU IS ' +
+  'IN ID IQ IE IM IL IT JM JP JE JO KZ KE KI KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME ' +
   'MA MZ MM NA NR NP NL NC NZ NI NE NG MK MP NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW WS SM ST SA SN RS SC SL SG SX SK SI SB SO ' +
-  'ZA SS ES LK KN LC MF VC SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VE VN VI YE ZM ZW'
+  'ZA SS ES LK KN LC MF VC SD SR SE CH TW TJ TZ TH TL TG TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VE VN VI YE ZM ZW'
 ).split(' ');
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
