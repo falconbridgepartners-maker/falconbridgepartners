@@ -20,6 +20,20 @@ import { services } from '@/content/site';
 
 export const dynamic = 'force-dynamic';
 
+/**
+ * The search and link-preview description for a published study, at most 155 characters. Most subtitles are short
+ * phrases that make thin snippets, so a subtitle under 70 characters is followed by the body's first sentence.
+ */
+function studyDescription(r: { subtitle?: string | null; body?: string | null }): string | null {
+  const sub = r.subtitle?.replace(/\s+/g, ' ').trim() || '';
+  const body = r.body?.replace(/\s+/g, ' ').trim() || '';
+  if (!sub) return body ? clip(body, 155) : null;
+  if (sub.length >= 70 || !body) return clip(sub, 155);
+  const first = body.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? body;
+  const joined = `${/[.!?]$/.test(sub) ? sub : `${sub}.`} ${first}`;
+  return clip(joined, 155);
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const s = await getReportBySlug(params.slug);
   if (!s) return {};
@@ -45,7 +59,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return shareMetadata({
     pageTitle: `${s.title} — FalconBridge Partners`,
     title: s.title,
-    description: s.subtitle ?? (s.body ? clip(s.body) : null),
+    description: studyDescription(s),
     path: `/research/studies/${s.slug}`,
     image: cover ? { url: cover, generated: false } : { url: generatedImagePath('study', s.slug), generated: true },
     publishedTime: s.published_at,
