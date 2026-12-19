@@ -59,8 +59,8 @@ export function buildBrandedEmail({
               <td style="padding:28px 32px;background:linear-gradient(135deg, rgba(199,169,117,0.14), rgba(1,6,20,0.2));">
                 <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
                   <tr>
-                    <td style="width:120px;">
-                      <img src="${LOGO_URL}" alt="FalconBridge Partners" width="120" style="display:block;border:0;outline:none;" />
+                    <td style="width:180px;">
+                      <img src="${LOGO_URL}" alt="FalconBridge Partners" width="180" style="display:block;border:0;outline:none;" />
                     </td>
                     <td style="text-align:right;color:${BRAND.gold};font-size:11px;letter-spacing:0.32em;text-transform:uppercase;">
                       Confidential Intake
@@ -89,7 +89,7 @@ export function buildBrandedEmail({
             </tr>
           </table>
           <p style="margin:18px 0 0;color:rgba(197,198,203,0.6);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;">
-            FalconBridge Partners · Decision-grade research & advisory
+            FalconBridge Partners · Decision-grade research & advisory · E&amp;OE | All Rights Strictly Reserved
           </p>
         </td>
       </tr>
@@ -121,7 +121,7 @@ export function buildPackEmail({ name, studyTitle, link, expires, files, replyTo
       <tr><td align="center">
         <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;background:${PACK.tile};border:1px solid rgba(200,168,106,0.25);border-radius:14px;overflow:hidden;">
           <tr><td style="padding:30px 34px 8px;">
-            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="120" style="display:block;border:0;outline:none;" />
+            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="180" style="display:block;border:0;outline:none;" />
             <h1 style="margin:26px 0 10px;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;">${escapeHtml(studyTitle)}</h1>
             <p style="margin:0 0 6px;font-family:Georgia, 'Times New Roman', serif;font-style:italic;color:${PACK.goldPale};font-size:17px;line-height:1.5;">${strap}</p>
           </td></tr>
@@ -147,7 +147,7 @@ export function buildPackEmail({ name, studyTitle, link, expires, files, replyTo
             If the button does not work, paste this address into your browser:<br /><span style="color:${PACK.goldPale};word-break:break-all;">${link}</span>
           </td></tr>
         </table>
-        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com</p>
+        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com · E&amp;OE | All Rights Strictly Reserved.</p>
       </td></tr>
     </table>
   </div>`;
@@ -176,7 +176,7 @@ export function buildDownloadFollowUpEmail({ name, studyTitle, bookingUrl, reply
       <tr><td align="center">
         <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;background:${PACK.tile};border:1px solid rgba(200,168,106,0.25);border-radius:14px;overflow:hidden;">
           <tr><td style="padding:30px 34px 8px;">
-            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="120" style="display:block;border:0;outline:none;" />
+            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="180" style="display:block;border:0;outline:none;" />
             <h1 style="margin:26px 0 10px;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;">${escapeHtml(studyTitle)}</h1>
             <p style="margin:0 0 6px;font-family:Georgia, 'Times New Roman', serif;font-style:italic;color:${PACK.goldPale};font-size:17px;line-height:1.5;">When the reading settles, the questions surface.</p>
           </td></tr>
@@ -196,7 +196,7 @@ export function buildDownloadFollowUpEmail({ name, studyTitle, bookingUrl, reply
             If the button does not work, paste this address into your browser:<br /><span style="color:${PACK.goldPale};word-break:break-all;">${bookingUrl}</span>
           </td></tr>
         </table>
-        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com</p>
+        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com · E&amp;OE | All Rights Strictly Reserved.</p>
       </td></tr>
     </table>
   </div>`;
@@ -207,7 +207,7 @@ export function buildDownloadFollowUpEmail({ name, studyTitle, bookingUrl, reply
     `Book a discovery call: ${bookingUrl}`,
     afterButton,
     `With kind regards,\nFalconBridge Partners\n${tagline}`,
-    `--\n${studyTitle}\n${why}\nQuestions about the study: ${replyTo}\nFalconBridge Partners FZC LLC · falconbp.com`,
+    `--\n${studyTitle}\n${why}\nQuestions about the study: ${replyTo}\nFalconBridge Partners FZC LLC · falconbp.com · E&OE | All Rights Strictly Reserved.`,
   ].join('\n\n');
 
   return { subject: `Three days with “${studyTitle}”`, html, text };
@@ -226,7 +226,7 @@ function buildShortEmail({ heading, strap, name, paragraphs, button, closing, wh
       <tr><td align="center">
         <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;background:${PACK.tile};border:1px solid rgba(200,168,106,0.25);border-radius:14px;overflow:hidden;">
           <tr><td style="padding:30px 34px 8px;">
-            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="120" style="display:block;border:0;outline:none;" />
+            <img src="${LOGO_URL}" alt="FalconBridge Partners" width="180" style="display:block;border:0;outline:none;" />
             <h1 style="margin:26px 0 10px;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;">${escapeHtml(heading)}</h1>
             <p style="margin:0 0 6px;font-family:Georgia, 'Times New Roman', serif;font-style:italic;color:${PACK.goldPale};font-size:17px;line-height:1.5;">${escapeHtml(strap)}</p>
           </td></tr>
@@ -245,7 +245,7 @@ function buildShortEmail({ heading, strap, name, paragraphs, button, closing, wh
             ${button ? `If the button does not work, paste this address into your browser:<br /><span style="color:${PACK.goldPale};word-break:break-all;">${button.url}</span>` : ''}
           </td></tr>
         </table>
-        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com</p>
+        <p style="margin:18px 0 0;color:rgba(184,189,200,0.6);font-size:11px;">FalconBridge Partners FZC LLC · falconbp.com · E&amp;OE | All Rights Strictly Reserved.</p>
       </td></tr>
     </table>
   </div>`;
@@ -254,7 +254,7 @@ function buildShortEmail({ heading, strap, name, paragraphs, button, closing, wh
     ...(button ? [`${button.label}: ${button.url}`] : []),
     ...(closing ? [closing] : []),
     'With kind regards,\nFalconBridge Partners',
-    `--\n${heading}\n${why}\nQuestions about the study: ${replyTo}\nFalconBridge Partners FZC LLC · falconbp.com`,
+    `--\n${heading}\n${why}\nQuestions about the study: ${replyTo}\nFalconBridge Partners FZC LLC · falconbp.com · E&OE | All Rights Strictly Reserved.`,
   ].join('\n\n');
   return { html, text };
 }

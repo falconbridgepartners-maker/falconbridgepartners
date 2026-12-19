@@ -5,7 +5,7 @@ import PageHero from '@/components/dss/PageHero';
 import { Section } from '@/components/dss/Tiles';
 import BuyLicence from '@/components/dss/BuyLicence';
 import { getReportBySlug, isPlaceholder } from '@/lib/data';
-import { licenceSalesOpen, AED_PRICES, COUNTRIES, isCountry, tierFor, usdFromAed, usdRates } from '@/lib/licencePricing';
+import { licenceSalesShown, licencePreview, AED_PRICES, COUNTRIES, isCountry, tierFor, usdFromAed, usdRates } from '@/lib/licencePricing';
 import { summaryRows } from '@/content/researchLicences';
 import { stripeConfigured, stripeTestMode } from '@/lib/stripe';
 
@@ -22,7 +22,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 export default async function BuyPage({ params }: { params: { slug: string } }) {
   const s = await getReportBySlug(params.slug);
   if (!s || isPlaceholder(s) || s.kind !== 'study') notFound();
-  if (!licenceSalesOpen()) {
+  if (!licenceSalesShown()) {
     return (
       <>
         <PageHero eyebrow="Business licences" title={s.title} governing="Online licence purchase is paused for a short while." />
@@ -53,6 +53,9 @@ export default async function BuyPage({ params }: { params: { slug: string } }) 
     <>
       <PageHero eyebrow="Buy a business licence" title={s.title} governing={`${tierLine} All prices in US$, excluding VAT.`} />
       <Section>
+        {licencePreview() && (
+          <p className="tile p-4 mb-6 max-w-2xl text-sm text-white/75">Preview only: this page is not live on falconbp.com and orders are switched off here.</p>
+        )}
         <BuyLicence
           slug={s.slug}
           title={s.title}
