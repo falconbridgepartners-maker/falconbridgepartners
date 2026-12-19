@@ -41,6 +41,9 @@ export default function ResearchLicencesPage() {
     <>
       <PageHero eyebrow="FalconBridge Partners · Legal" title="Research Licences" governing="Version 1.0. How you may use the research reports we prepare, and the licence that fits your purpose." />
       <Section>
+        <p className="text-white/70 text-sm"><a href="/legal/FalconBridge_Research_Licences.pdf" className="text-brand-gold-pale underline underline-offset-4" download>Download the full Research Licences (PDF)</a>. The text below and the PDF are the same.</p>
+      </Section>
+      <Section>
         <div className="space-y-16">
           <section aria-labelledby="l1">
             <h2 id="l1" className={h2}>1. Introduction</h2>
@@ -104,7 +107,7 @@ export default function ResearchLicencesPage() {
             <p className={`${p} mt-4 text-sm`}>Reduced prices are 40% below the standard price.</p>
             <ol className="list-decimal pl-6 mt-4 space-y-2 text-sm text-white/70 max-w-[76ch]">
               <li>Back catalogue: ready-made reports become back-catalogue reports three months after publication.</li>
-              <li>Currency: prices are set in US dollars. You may pay in your local currency, converted at checkout. Buyers in the UAE pay UAE VAT at 5%.</li>
+              <li>Currency: prices are set in US dollars. You may pay in your local currency, converted at checkout. Buyers in the UAE pay UAE VAT at 5%; UAE tax invoices also show the VAT in AED at the fixed rate of AED 3.6725 per US$.</li>
               <li>Payment: ready-made reports are paid in full before delivery and delivered digitally. Commissioned studies are invoiced as set out in the proposal and Terms of Engagement.</li>
               <li>Exclusivity or public use: available only by commissioning a study under a Type 4 licence.</li>
             </ol>
