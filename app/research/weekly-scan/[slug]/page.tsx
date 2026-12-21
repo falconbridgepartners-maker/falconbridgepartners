@@ -8,6 +8,7 @@ import SignalAsIssued from '@/components/dss/SignalAsIssued';
 import { Section, Tile, Band, NextLink } from '@/components/dss/Tiles';
 import { getPiecesForStudy, getPublishedScans, getScanBySlug, getStudyForScan, territoryName, weekText } from '@/lib/data';
 import { generatedImagePath, shareMetadata } from '@/lib/share';
+import { clip } from '@/lib/pieces';
 import { neighbourScans, sameWeekScans, territoryPath } from '@/lib/related';
 import { SignalLinks, TerritoryLine } from '@/components/dss/RelatedResearch';
 import { JsonLd, articleLd, breadcrumbLd } from '@/lib/seo';
@@ -16,6 +17,16 @@ import { services } from '@/content/site';
 export const dynamic = 'force-dynamic';
 
 const SCAN_BOUNDARY = 'The scan frames an investigation; subsequent research must establish the evidence supporting its findings. A weekly scan entry is AI-assisted and human-reviewed. It is not a study, and it does not oblige anyone to commission one.';
+
+/**
+ * The search and link-preview description for a signal, at most 155 characters. Signals from Weeks 46 to 48 were
+ * stored with the working label "Outlet's headline:" in front; the label is dropped here only. The page body keeps
+ * the signal exactly as issued.
+ */
+function signalDescription(text?: string | null): string | undefined {
+  const raw = (text ?? '').replace(/\s+/g, ' ').replace(/^\s*Outlet['\u2019]s headline:\s*/i, '').trim();
+  return raw ? clip(raw, 155) : undefined;
+}
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const e = await getScanBySlug(params.slug);
@@ -28,10 +39,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     // Each signal's own lead topic names the page, so no two territories or weeks share a title.
     const lead = e.content.lead?.title ?? e.question;
     const title = `${lead} · ${place} Weekly Signal, ${when}`;
-    return shareMetadata({ ...share, pageTitle: `${title} — FalconBridge Partners`, title: lead, description: e.content.lead?.body ?? e.signal });
+    return shareMetadata({ ...share, pageTitle: `${title} — FalconBridge Partners`, title: lead, description: signalDescription(e.content.lead?.body ?? e.signal) });
   }
   const title = `${e.question} · ${place} Weekly Scan, ${when}`;
-  return shareMetadata({ ...share, pageTitle: `${title} — FalconBridge Partners`, title: e.question, description: e.signal });
+  return shareMetadata({ ...share, pageTitle: `${title} — FalconBridge Partners`, title: e.question, description: signalDescription(e.signal) });
 }
 
 export default async function ScanEntryPage({ params }: { params: { slug: string } }) {
