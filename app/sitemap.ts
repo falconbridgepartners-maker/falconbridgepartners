@@ -7,6 +7,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://falconbp.com';
 // Built on request: the list of studies and signals changes every week, and a build-time copy would omit them.
 export const dynamic = 'force-dynamic';
 
+// When the copy on the fixed pages last changed. Move this date only when that copy changes:
+// stamping them with the request time teaches search engines to ignore the dates.
+const STATIC_LASTMOD = new Date('2026-11-25');
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const staticRoutes = [
@@ -16,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...situations.map((s) => `/situations/${s.slug}`),
     ...TERRITORIES.map((t) => `/research/territories/${t.value}`),
   ];
-  const entries: MetadataRoute.Sitemap = staticRoutes.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: now, changeFrequency: 'monthly' }));
+  const entries: MetadataRoute.Sitemap = staticRoutes.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: STATIC_LASTMOD, changeFrequency: 'monthly' }));
   const scans = await getPublishedScans();
   entries.push(...scans.map((s) => ({ url: `${SITE_URL}/research/weekly-scan/${s.slug}`, lastModified: new Date(s.week_of), changeFrequency: 'yearly' as const })));
   const reports = await getPublishedReports();
