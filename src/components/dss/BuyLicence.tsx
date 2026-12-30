@@ -150,7 +150,7 @@ export default function BuyLicence({ slug, title, tier, countries, defaultCountr
             <dl className="space-y-1.5 text-xs max-h-72 overflow-y-auto pr-1">
               {summary[lic].map((r) => <div key={r.k} className="grid grid-cols-[1fr_auto] gap-3"><dt className="text-white/60">{r.k}</dt><dd className="text-white text-right">{r.v}</dd></div>)}
             </dl>
-            <p className="text-sm mt-3">Read the full terms: <Link href="/legal/research-licences" target="_blank" className="text-brand-gold-pale underline underline-offset-4">Research Licences (v1.0)</Link>.</p>
+            <p className="text-sm mt-3">Read the full terms: <Link href="/legal/research-licences" target="_blank" className="text-brand-gold-pale underline underline-offset-4">Research Licences (v1.0)</Link> or <a href="/legal/FalconBridge_Research_Licences.pdf" target="_blank" rel="noopener" className="text-brand-gold-pale underline underline-offset-4">download the PDF</a>.</p>
           </div>
 
           <label className="flex items-start gap-3 text-sm text-white/75">

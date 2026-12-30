@@ -54,7 +54,9 @@ export const commonTerms: { n: string; h: string; t: string }[] = [
 { n: '11.', h: 'Liability.', t: 'FalconBridge’s total liability in connection with the report is limited to the fee paid for the licence. For a free licence, FalconBridge accepts no liability to the fullest extent permitted by law.' },
 { n: '12.', h: 'Breach.', t: 'If these terms are breached, FalconBridge may end the licence immediately and reserves the right to recover any damages incurred.' },
 { n: '13.', h: 'Governing law.', t: 'These terms are governed by the laws of the United Arab Emirates, and the courts of the United Arab Emirates have jurisdiction.' },
-{ n: '14.', h: 'Enquiries.', t: 'For further usage rights or upgrades, contact joel@falconbp.com.' }
+{ n: '14.', h: 'Taxes.', t: 'Prices exclude VAT and other taxes. Licensees in the United Arab Emirates pay UAE VAT at 5%, and their tax invoices also show the VAT in AED at the fixed rate of AED 3.6725 per US$. Where the law requires the licensee to withhold or deduct tax from a payment, the licensee pays such additional amount that FalconBridge receives the full price it would have received without the withholding.' },
+{ n: '15.', h: 'Sanctions and export.', t: 'The licensee confirms that neither it nor anyone it gives access to the report is a sanctioned person or is located in a country subject to comprehensive sanctions, and that it will not use, share or export the report in breach of any applicable sanctions or export control law. FalconBridge may refuse an order, or end a licence immediately, where it reasonably believes otherwise.' },
+{ n: '16.', h: 'Enquiries.', t: 'For further usage rights or upgrades, contact joel@falconbp.com.' }
 ];
 export type SumRow = { g?: string; a?: string; b?: string; c?: string; d?: string; e?: string };
 export const summaryRows: SumRow[] = [
